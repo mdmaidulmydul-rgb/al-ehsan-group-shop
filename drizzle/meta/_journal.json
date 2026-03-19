@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1773961172701,
+      "tag": "0000_exotic_lethal_legion",
+      "breakpoints": true
+    }
+  ]
+}

@@ -4,14 +4,19 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { CartProvider } from "./contexts/CartContext";
+import { useAuth } from "./_core/hooks/useAuth";
+import DashboardLayout from "./components/DashboardLayout";
 import Home from "./pages/Home";
-
+import Dashboard from "./pages/Dashboard";
 
 function Router() {
+  const { isAuthenticated } = useAuth();
+  
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
+      <Route path={""} component={Home} />
+      <Route path={"/dashboard"} component={() => isAuthenticated ? <DashboardLayout><Dashboard /></DashboardLayout> : <Home />} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -31,12 +36,10 @@ function App() {
         defaultTheme="light"
         // switchable
       >
-        <CartProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Router />
-          </TooltipProvider>
-        </CartProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
