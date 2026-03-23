@@ -1,7 +1,7 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
 import { getDashboardStats, getRecentOrders, getAllCustomers, getAllProducts, getMessageTemplates, getBroadcastMessages, getPaymentTracking, getSalesReports } from "./db";
 
 export const appRouter = router({
@@ -19,46 +19,46 @@ export const appRouter = router({
   }),
 
   dashboard: router({
-    stats: protectedProcedure.query(async () => {
+    stats: publicProcedure.query(async () => {
       return await getDashboardStats();
     }),
     
     orders: router({
-      recent: protectedProcedure.query(async () => {
+      recent: publicProcedure.query(async () => {
         return await getRecentOrders(10);
       }),
     }),
 
     customers: router({
-      list: protectedProcedure.query(async () => {
+      list: publicProcedure.query(async () => {
         return await getAllCustomers();
       }),
     }),
 
     products: router({
-      list: protectedProcedure.query(async () => {
+      list: publicProcedure.query(async () => {
         return await getAllProducts();
       }),
     }),
 
     messages: router({
-      templates: protectedProcedure.query(async () => {
+      templates: publicProcedure.query(async () => {
         return await getMessageTemplates();
       }),
       
-      broadcasts: protectedProcedure.query(async () => {
+      broadcasts: publicProcedure.query(async () => {
         return await getBroadcastMessages();
       }),
     }),
 
     payments: router({
-      tracking: protectedProcedure.query(async () => {
+      tracking: publicProcedure.query(async () => {
         return await getPaymentTracking();
       }),
     }),
 
     sales: router({
-      reports: protectedProcedure.query(async () => {
+      reports: publicProcedure.query(async () => {
         return await getSalesReports();
       }),
     }),
